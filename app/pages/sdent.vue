@@ -89,7 +89,7 @@ useHead({ title })
 const steps = [
   { clip: 'parry', name: 'Parry', text: 'At the right moment.' },
   { clip: 'aura', name: 'Aura', text: 'You take their element: fire, ice, arcane, laser or lightning.' },
-  { clip: 'schwert', name: 'Sword', text: 'Your fists become a blade.' },
+  { clip: 'schwert', name: 'Sword', text: 'Your fists become a blade. Your dash cuts through enemies.' },
   { clip: 'special', name: 'Special', text: 'Let it all out at once.' },
 ]
 const road = [

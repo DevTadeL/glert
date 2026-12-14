@@ -41,17 +41,30 @@
 
     <!-- 5: the playtest -->
     <section class="playtest">
-      <SdentPixelText tag="h2" text="Blocking was too good." />
-      <div class="compare">
+      <div class="testing">
+        <SdentPixelText tag="h2" text="Playtesting" />
+        <p class="lead">We let people play, watch what they do, and change the game.</p>
+      </div>
+      <div class="findings">
         <div>
-          <div class="keys spam"><kbd v-for="n in 9" :key="n" :style="{ animationDelay: `${n * 0.07}s` }">F</kbd></div>
-          <h3>Before</h3>
-          <p>In playtests, everyone just mashed F. Timing didn't matter.</p>
+          <SdentPixelText tag="h3" text="Blocking was too good." />
+          <div class="keys spam" aria-hidden="true"><kbd v-for="n in 9" :key="n" :style="{ animationDelay: `${n * 0.07}s` }">F</kbd></div>
+          <p><b>Before:</b> everyone just mashed F.</p>
+          <div class="keys" aria-hidden="true"><kbd class="one">F</kbd></div>
+          <p><b>Now:</b> a block costs 1 second. Only a perfect parry is free.</p>
         </div>
         <div>
-          <div class="keys"><kbd class="one">F</kbd></div>
-          <h3>After</h3>
-          <p>A block costs you 1 second. Only a perfect parry is free, and only that gives the aura.</p>
+          <SdentPixelText tag="h3" text="The dash felt weird." />
+          <div class="scene to-mouse" aria-hidden="true">
+            <svg class="cursor" viewBox="0 0 8 11" shape-rendering="crispEdges"><path d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H5v1h1v2H4V9H3V8H2v1H1v1H0z" fill="currentColor" /></svg>
+            <div class="hero"><i class="walk" /><i class="dash" /></div>
+          </div>
+          <p><b>Before:</b> it went to the mouse, wherever you were walking.</p>
+          <div class="scene to-walk" aria-hidden="true">
+            <svg class="cursor" viewBox="0 0 8 11" shape-rendering="crispEdges"><path d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H5v1h1v2H4V9H3V8H2v1H1v1H0z" fill="currentColor" /></svg>
+            <div class="hero"><i class="walk" /><i class="dash" /></div>
+          </div>
+          <p><b>Now:</b> it goes where you're walking.</p>
         </div>
       </div>
     </section>
@@ -205,15 +218,37 @@ video { display: block; }
 .window-labels span:first-child { color: var(--fire); }
 .ask { --size: clamp(1.3rem, 3.4vw, 4.2rem); margin-top: 4vh; color: var(--bone); }
 
-.playtest { gap: 9vh; background: var(--stone); }
-.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 7vw; }
-.compare h3 { font-size: 1.3em; color: var(--bone); margin: 3vh 0 0.6vh; }
-.compare p { color: var(--dim); max-width: 26em; }
-.keys { display: flex; gap: 0.6vw; height: 5.2vw; min-height: 3rem; align-items: flex-end; }
-kbd { font: 700 clamp(1rem, 2vw, 2.4rem)/1 ui-monospace, Menlo, monospace; display: grid; place-items: center; width: 4vw; min-width: 1.7rem; aspect-ratio: 1; background: #3a3148; color: var(--bone); border-bottom: 0.5vw solid #241d30; }
+.playtest { gap: 6vh; background: var(--stone); }
+.testing { display: grid; gap: 2.4vh; }
+.testing h2 { color: var(--fire); }
+.findings { --row: clamp(3rem, 6.4vw, 14vh); display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; }
+.findings h3 { --size: clamp(1rem, 1.9vw, 2.4rem); color: var(--bone); margin-bottom: 4vh; }
+.findings p { color: var(--dim); margin-top: 1.4vh; }
+.findings p:not(:last-child) { margin-bottom: 3.4vh; }
+.findings b { color: var(--bone); }
+.keys { display: flex; gap: 0.5vw; height: var(--row); align-items: center; }
+kbd { font: 700 clamp(1rem, 1.8vw, 2.2rem)/1 ui-monospace, Menlo, monospace; display: grid; place-items: center; width: 3.8vw; min-width: 1.7rem; aspect-ratio: 1; background: #3a3148; color: var(--bone); border-bottom: 0.5vw solid #241d30; }
 .on .spam kbd { animation: mash 0.28s steps(2) infinite; }
 @keyframes mash { 50% { transform: translateY(0.5vw); border-bottom-width: 0; background: var(--blood); } }
 .one { background: var(--fire); color: var(--night); border-bottom-color: #a8651b; }
+
+/* The dash, with the game's own sprites: he walks right, the mouse is behind him. */
+.scene { position: relative; height: var(--row); background: #3a3148; overflow: hidden; container-type: inline-size; }
+.cursor { position: absolute; left: 7%; top: 16%; height: 34%; color: var(--bone); z-index: 1; }
+.hero { position: absolute; bottom: 4%; left: 0; height: 88%; aspect-ratio: 58 / 62; transform: translateX(40cqw); }
+.hero i { position: absolute; bottom: 0; height: 100%; image-rendering: pixelated; }
+.walk { left: 0; width: 100%; background: url('/sdent/walk.png') 0 0 / 800% 100%; opacity: 0; }
+.dash { right: 0; aspect-ratio: 122 / 63; background: url('/sdent/dash.png') 0 0 / 100% 100%; }
+.to-mouse .dash { right: auto; left: 0; transform: scaleX(-1); }
+.on .to-mouse .hero { animation: dash-back 2.6s linear infinite; }
+.on .to-walk .hero { animation: dash-on 2.6s linear infinite; }
+.on .walk { animation: steps 0.8s steps(8, jump-none) infinite, walking 2.6s step-end infinite; }
+.on .dash { animation: dashing 2.6s step-end infinite; }
+@keyframes steps { to { background-position-x: 100%; } }
+@keyframes dash-back { 0% { transform: translateX(10cqw); } 60% { transform: translateX(62cqw); } 76%, 100% { transform: translateX(10cqw); } }
+@keyframes dash-on { 0% { transform: translateX(-20cqw); } 60% { transform: translateX(32cqw); } 76% { transform: translateX(84cqw); } 100% { transform: translateX(105cqw); } }
+@keyframes walking { 0% { opacity: 1; } 60% { opacity: 0; } 76% { opacity: 1; } }
+@keyframes dashing { 0% { opacity: 0; } 60% { opacity: 1; } 76% { opacity: 0; } }
 
 .ending .church::after { background: linear-gradient(to top, var(--night) 22%, rgb(11 9 15 / 0.35) 85%); }
 .ending { justify-content: flex-end; }
@@ -231,11 +266,14 @@ kbd { font: 700 clamp(1rem, 2vw, 2.4rem)/1 ui-monospace, Menlo, monospace; displ
   .trailer, .snowman { padding: 0; }
   .deck { scroll-snap-type: y proximity; }
   .loop ol { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-  .compare, .road { grid-template-columns: 1fr; gap: 2rem; }
+  .findings, .road { grid-template-columns: 1fr; gap: 2rem; }
+  .playtest { gap: 4vh; }
+  .findings h3 { margin-bottom: 1.6vh; }
+  .findings p:not(:last-child) { margin-bottom: 1.8vh; }
   .snowman video { object-position: 62% center; }
   .grim { left: 1rem; right: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .on .church, .on .line, .on .name, .on .spam kbd { animation: none; }
+  .on .church, .on .line, .on .name, .on .spam kbd, .on .scene * { animation: none; }
 }
 </style>
